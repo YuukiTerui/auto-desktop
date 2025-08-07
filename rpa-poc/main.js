@@ -33,11 +33,10 @@ app.on('window-all-closed', function () {
 ipcMain.on('run-python', (event, needleImage) => {
   console.log('Pythonエンジンの実行を開始します:', needleImage);
   
-  // Pythonの実行可能パスを環境に合わせて指定
-  // 例: '/usr/bin/python3' or 'python'
-  const envPath = '/Users/teriyaki0839/Library/Caches/pypoetry/virtualenvs/rpa-poc-ehvWFod4-py3.13';
-  const pythonExecutable = path.join(envPath, 'bin', 'python');
-  const pythonProcess = spawn(pythonExecutable, ['engine.py', needleImage]);
+  // poetry run を使用してPythonスクリプトを実行
+  const pythonProcess = spawn('poetry', ['run', 'python', 'engine.py', needleImage], {
+    cwd: __dirname // main.jsと同じディレクトリでコマンドを実行
+  });
 
   let resultData = '';
   let errorData = '';
